@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!--
+  米金知识卡 · 系列模板（封面 + 内容页）
+  用法：只改下方 <script> 顶部的 CONFIG 和 DATA，其余 CSS 不动。
+  渲染：?card=0 出封面，?card=1..N 出内容页（每页 PER_PAGE 条）。
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 810px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #FBF3E4;
+  }
+  .page {
+    width: 810px;
+    height: 1180px;
+    padding: 44px 46px 36px;
+    background: linear-gradient(180deg, #FBF3E2 0%, #F8EDD6 100%);
+    display: flex;
+    flex-direction: column;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #3A2E20;
+    letter-spacing: 1px;
+  }
+  .brand::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 22px;
+    background: #B98A2F;
+    border-radius: 3px;
+  }
+  .brand span.sep { color: #B98A2F; }
+
+  /* ===== 封面 ===== */
+  .cover-title {
+    margin-top: 30px;
+    font-size: 56px;
+    line-height: 1.3;
+    font-weight: 900;
+    color: #2E2318;
+    letter-spacing: 1px;
+  }
+  .cover-title .hl { position: relative; display: inline-block; }
+  .cover-title .hl::after {
+    content: "";
+    position: absolute;
+    left: -4px; right: -6px; bottom: 4px;
+    height: 26px;
+    background: #E9C46A;
+    opacity: 0.75;
+    border-radius: 6px;
+    z-index: -1;
+  }
+  .cover-sub {
+    margin-top: 16px;
+    font-size: 25px;
+    color: #6B5B45;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .grid .item {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 8px rgba(120, 90, 30, 0.08);
+  }
+  .grid .n {
+    flex-shrink: 0;
+    min-width: 46px;
+    height: 36px;
+    border-radius: 10px;
+    background: #B98A2F;
+    color: #FFF8EC;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid .t { font-size: 21px; font-weight: 800; color: #2E2318; }
+  .cover-footer {
+    margin-top: auto;
+    background: #E9C46A;
+    border-radius: 14px;
+    padding: 18px 26px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #3A2A10;
+    letter-spacing: 2px;
+  }
+
+  /* ===== 内容页 ===== */
+  .kicker {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kicker .label {
+    font-size: 21px;
+    font-weight: 700;
+    color: #B98A2F;
+    letter-spacing: 2px;
+  }
+  .kicker .pageno { font-size: 20px; color: #A0906E; font-weight: 700; letter-spacing: 1px; }
+  .pair { margin-top: 24px; flex: 1; display: flex; flex-direction: column; gap: 22px; }
+  .pblock { flex: 1; display: flex; flex-direction: column; }
+  .phead { display: flex; align-items: center; gap: 16px; }
+  .phead .badge {
+    flex-shrink: 0;
+    width: 66px;
+    height: 52px;
+    border-radius: 14px;
+    background: #B98A2F;
+    color: #FFF8EC;
+    font-size: 27px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phead .pname {
+    font-size: 36px;
+    font-weight: 900;
+    color: #2E2318;
+    letter-spacing: 2px;
+  }
+  .phead .hl-bar { flex: 1; height: 14px; background: #E9C46A; opacity: .55; border-radius: 7px; margin-left: 6px; }
+  .qbox {
+    margin-top: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 26px 30px;
+    box-shadow: 0 4px 12px rgba(120, 90, 30, 0.09);
+    position: relative;
+  }
+  .qbox::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 24px; bottom: 24px;
+    width: 7px;
+    background: #E9C46A;
+    border-radius: 0 6px 6px 0;
+  }
+  .qbox .mark {
+    font-size: 46px;
+    font-weight: 900;
+    color: #E9C46A;
+    line-height: 0.6;
+    font-family: Georgia, serif;
+  }
+  .qbox .text {
+    margin-top: 12px;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #33291C;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .qbox .text b { color: #A8700F; }
+  .card-footer {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-footer .tip {
+    background: #E9C46A;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 21px;
+    font-weight: 900;
+    color: #3A2A10;
+    letter-spacing: 2px;
+  }
+  .card-footer .dots { display: flex; gap: 8px; }
+  .card-footer .dots i {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #E3D3AE;
+    display: block;
+  }
+  .card-footer .dots i.on { background: #B98A2F; }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+<script>
+/* ====== 只改这里 ====== */
+const CONFIG = {
+  brand: "大熊Jason",          // 品牌名
+  column: "AI 工具笔记",        // 栏目名（按内容主题起）
+  kicker: "神级提示词",         // 内容页左上角系列名
+  tip: "复制粘贴，直接用",       // 底部小胶囊文案
+  perPage: 2,                  // 每页几条（标准 2，最多 3）
+  cover: {
+    title: '这 10 个提示词，<br>把 ChatGPT 用出<span class="hl">专家水平</span>',
+    sub: "海外高手在用的神级模板，中文版直接复制粘贴",
+    footer: "收藏这张图，一条条试。"
+  }
+};
+/* 条目：n 编号（两位数）、t 标题、p 正文（关键词用 <b> 包住） */
+const DATA = [
+  { n: "01", t: "思考搭档", p: "先别急着回答我的问题。先帮我搞清楚，我真正想解决的问题到底是什么。然后，为了给出更高质量的回答，向我提 <b>3 个关键问题</b>。" },
+  { n: "02", t: "不留情面的批评者", p: "我接下来分享一个想法。你的任务不是赞同我。找出它最大的 <b>5 个弱点</b>，质疑我的假设，指出我忽略的问题，并具体说明它失败的原因。" }
+  /* ……继续往下加条目，编号连续 */
+];
+/* ====== 以下不动 ====== */
+
+const params = new URLSearchParams(location.search);
+const card = parseInt(params.get("card") || "0", 10);
+const page = document.getElementById("page");
+const totalPages = Math.ceil(DATA.length / CONFIG.perPage);
+
+if (card === 0) {
+  page.innerHTML = `
+    <div class="brand">${CONFIG.brand} <span class="sep">/</span> ${CONFIG.column}</div>
+    <div class="cover-title">${CONFIG.cover.title}</div>
+    <div class="cover-sub">${CONFIG.cover.sub}</div>
+    <div class="grid">
+      ${DATA.map(d => `<div class="item"><div class="n">${d.n}</div><div class="t">${d.t}</div></div>`).join("")}
+    </div>
+    <div class="cover-footer">${CONFIG.cover.footer}</div>
+  `;
+} else {
+  const pageNo = card;
+  const start = (pageNo - 1) * CONFIG.perPage;
+  const pair = DATA.slice(start, start + CONFIG.perPage);
+  page.innerHTML = `
+    <div class="brand">${CONFIG.brand} <span class="sep">/</span> ${CONFIG.column}</div>
+    <div class="kicker">
+      <div class="label">${CONFIG.kicker} ${pair[0].n}–${pair[pair.length - 1].n}</div>
+      <div class="pageno">${pageNo} / ${totalPages}</div>
+    </div>
+    <div class="pair">
+      ${pair.map(d => `
+      <div class="pblock">
+        <div class="phead">
+          <div class="badge">${d.n}</div>
+          <div class="pname">${d.t}</div>
+          <div class="hl-bar"></div>
+        </div>
+        <div class="qbox">
+          <div class="mark">“</div>
+          <div class="text">${d.p}</div>
+        </div>
+      </div>`).join("")}
+    </div>
+    <div class="card-footer">
+      <div class="tip">${CONFIG.tip}</div>
+      <div class="dots">${Array.from({length: totalPages}, (_, i) => `<i class="${i + 1 === pageNo ? "on" : ""}"></i>`).join("")}</div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>

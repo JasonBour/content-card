@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!--
+  米金知识卡 · 单张步骤卡模板
+  用法：只改下方 <script> 顶部的 CONFIG 和 STEPS，其余 CSS 不动。
+  渲染：无参数直接出图。
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 810px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #FBF3E4;
+  }
+  .page {
+    width: 810px;
+    padding: 44px 46px 40px;
+    background: linear-gradient(180deg, #FBF3E2 0%, #F8EDD6 100%);
+    min-height: 1180px;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #3A2E20;
+    letter-spacing: 1px;
+  }
+  .brand::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 22px;
+    background: #B98A2F;
+    border-radius: 3px;
+  }
+  .brand span.sep { color: #B98A2F; }
+  h1 {
+    margin-top: 22px;
+    font-size: 52px;
+    line-height: 1.28;
+    font-weight: 900;
+    color: #2E2318;
+    letter-spacing: 1px;
+  }
+  h1 .hl { position: relative; display: inline-block; color: #2E2318; }
+  h1 .hl::after {
+    content: "";
+    position: absolute;
+    left: -4px; right: -6px; bottom: 4px;
+    height: 24px;
+    background: #E9C46A;
+    opacity: 0.75;
+    border-radius: 6px;
+    z-index: -1;
+  }
+  .sub {
+    margin-top: 14px;
+    font-size: 24px;
+    color: #6B5B45;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .cards { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 10px rgba(120, 90, 30, 0.08);
+  }
+  .num {
+    flex-shrink: 0;
+    width: 62px;
+    height: 44px;
+    border-radius: 12px;
+    background: #B98A2F;
+    color: #FFF8EC;
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+  }
+  .txt { flex: 1; }
+  .txt .main { font-size: 25px; font-weight: 800; color: #2E2318; line-height: 1.35; }
+  .tag {
+    flex-shrink: 0;
+    background: #F4E3BC;
+    color: #8A6414;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .footer { margin-top: 34px; margin-top: auto; padding-top: 30px; }
+  .punch {
+    background: #E9C46A;
+    border-radius: 14px;
+    padding: 18px 26px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #3A2A10;
+    letter-spacing: 2px;
+  }
+  .tail {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 20px;
+    color: #6B5B45;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+<script>
+/* ====== 只改这里 ====== */
+const CONFIG = {
+  brand: "大熊Jason",
+  column: "赚钱笔记",
+  title: '说个暴论：<br>Grokbot 是最被低估的<span class="hl">内容工具</span>',
+  sub: "这是我常用的 7 个做法，直接抄",
+  punch: "做内容和营销调研，先想到它。",
+  tail: "这是目前最有用的工具之一，别浪费。"
+};
+/* 步骤：main 主文案、tag 右侧小标签（2–6 字，可省略） */
+const STEPS = [
+  { main: "把它连接到 X", tag: "接上数据源" },
+  { main: "让它找 10–20 个跟你类似的账号", tag: "锁定对标" },
+  { main: "拉出这些账号近 6 个月最好的帖子", tag: "挖爆款" },
+  { main: "把主题转成问题，你用语音回答", tag: "素材采集" },
+  { main: "找 100+ 条 B2B 爆款帖子，做成模板", tag: "建模板库" },
+  { main: "把你的语音回答套进几个模板里", tag: "批量生成" },
+  { main: "挑一条听起来最好的，直接发", tag: "发布" }
+];
+/* ====== 以下不动 ====== */
+
+document.getElementById("page").innerHTML = `
+  <div class="brand">${CONFIG.brand} <span class="sep">/</span> ${CONFIG.column}</div>
+  <h1>${CONFIG.title}</h1>
+  <div class="sub">${CONFIG.sub}</div>
+  <div class="cards">
+    ${STEPS.map((s, i) => `
+    <div class="card">
+      <div class="num">${String(i + 1).padStart(2, "0")}</div>
+      <div class="txt"><div class="main">${s.main}</div></div>
+      ${s.tag ? `<div class="tag">${s.tag}</div>` : ""}
+    </div>`).join("")}
+  </div>
+  <div class="footer">
+    <div class="punch">${CONFIG.punch}</div>
+    <div class="tail">${CONFIG.tail}</div>
+  </div>
+`;
+</script>
+</body>
+</html>
