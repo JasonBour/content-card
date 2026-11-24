@@ -58,7 +58,10 @@
   .card .pill { font-size: 14px; padding: 5px 12px; }
   .card .lines { margin-top: 12px; font-size: 16px; line-height: 1.5; color: #3A352E; font-weight: 600; }
   .list-label { margin-top: 30px; font-size: 19px; font-weight: 800; letter-spacing: 3px; }
-  .rows { margin-top: 4px; }
+  .rows {
+    margin-top: 4px; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+  }
   .row {
     display: flex; align-items: center; gap: 14px;
     padding: 13px 2px; border-bottom: 1px solid #DCD6C8;
@@ -109,6 +112,7 @@
     margin-top: 14px; border-top: 1px solid #DCD6C8; padding-top: 12px;
     display: flex; align-items: center; gap: 14px;
   }
+  .author.pin { margin-top: auto; }
   .avatar {
     width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     background: #2A2622; color: #F5F0E6;
@@ -205,19 +209,19 @@ const page = document.getElementById("page");
 
 const topbar = (no) => `<div class="topbar"><div class="kick">${CONFIG.column} · ${CONFIG.section}</div><div class="pageno">${String(no).padStart(2, "0")} / ${String(total).padStart(2, "0")}</div></div>`;
 const pill = (type, text) => `<span class="pill ${type}">${text}</span>`;
-const authorRow = (next) => `<div class="author"><div class="avatar serif">${CONFIG.brand.charAt(0)}</div><div class="who"><div class="nm">${CONFIG.brand}</div><div class="meta">${CONFIG.authorMeta}</div></div><div class="next">${next} →</div></div>`;
+const authorRow = (next, pin) => `<div class="author${pin ? " pin" : ""}"><div class="avatar serif">${CONFIG.brand.charAt(0)}</div><div class="who"><div class="nm">${CONFIG.brand}</div><div class="meta">${CONFIG.authorMeta}</div></div><div class="next">${next} →</div></div>`;
 
 if (card === 0) {
   const c = COVER;
   page.innerHTML = `
     ${topbar(1)}
-    <div class="lead">${c.lead}</div>
+    ${c.lead ? `<div class="lead">${c.lead}</div>` : ""}
     <div class="cover-title serif">${c.title}</div>
     <div class="cover-sub">${c.sub.map(s => `<div>${s}</div>`).join("")}</div>
     <div class="cards">${c.cards.map(k => `<div class="card">${pill(k.type, k.tag)}<div class="lines">${k.lines}</div></div>`).join("")}</div>
     <div class="list-label">${c.listLabel}</div>
     <div class="rows">${c.rows.map(r => `<div class="row"><div class="no serif">${r.n}</div><div class="nm">${r.t}</div>${pill(r.type, r.tag)}</div>`).join("")}</div>
-    ${authorRow(c.next)}
+    ${authorRow(c.next, true)}
   `;
 } else {
   const d = PAGES[card - 1];
