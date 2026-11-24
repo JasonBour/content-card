@@ -15,12 +15,17 @@ description: 把文字内容（步骤清单、提示词合集、方法论、干�
 
 | 风格 | 适用内容 | 标准文件 | 模板 |
 |---|---|---|---|
-| 米金知识卡（默认） | 步骤/方法/清单/提示词合集 | `references/style-mijin.md` | 见下 |
+| 米金知识卡（mijin） | 步骤/方法/清单/提示词合集 | `references/style-mijin.md` | 见下 |
+| 朱砂知识卡（zhusha） | 测评/对比/分级清单（有档位标签、「适合谁」结论） | `references/style-zhusha.md` | `assets/zhusha-series.html` |
+
+内容带「档位 / 适合谁」的优先朱砂；纯方法论和步骤清单用米金。
 
 米金风格两种版式：
 
 - **系列卡**（`assets/mijin-series.html`）：封面 + 内容页，每页 2 条。适合 ≥5 条的长内容、需要轮播发布的合集。
 - **单张步骤卡**（`assets/mijin-steps.html`）：一张图搞定，序号步骤 + 右侧小标签。适合 ≤8 条的清单。
+
+朱砂风格系列卡（`assets/zhusha-series.html`）：封面（定义卡 + 速览列表）+ 内容页（每页 2–3 条，bullet + 适合行 + 黑色结论条）。样张见 `assets/showcase/`。
 
 用户没指定风格时用米金；用户给了参考图时，先按参考图新建风格文件（见 `style-mijin.md` 末尾「新增风格」），再产出。
 

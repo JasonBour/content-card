@@ -6,6 +6,19 @@
 
 ---
 
+## 两种风格
+
+![朱砂知识卡样张](assets/showcase/zhusha-cover.png)
+
+| 风格 | 识别特征 | 适用内容 | 标准 |
+|---|---|---|---|
+| **米金知识卡**（mijin） | 米色金棕、白卡引言框、金色高亮条 | 步骤 / 方法 / 提示词合集 | [style-mijin.md](references/style-mijin.md) |
+| **朱砂知识卡**（zhusha） | 米白纸底 + 左侧红书脊 + 宋体大标题 + 五档标签胶囊 + 黑色结论条 | 测评 / 对比 / 分级清单 | [style-zhusha.md](references/style-zhusha.md) |
+
+选法一句话：内容有「档位 / 适合谁」→ 朱砂；纯清单和方法论 → 米金。
+
+---
+
 ## 两种版式
 
 | 版式 | 文件 | 结构 | 适用 |
@@ -38,20 +51,36 @@
 
 ---
 
+## 朱砂知识卡 · 标签语义
+
+朱砂风的灵魂是标签分级，五种胶囊各管一档，别混用：
+
+| 类型 | 样式 | 语义 |
+|---|---|---|
+| `solid` | 朱砂底白字 | 主推 / 满血 / 最优档 |
+| `outline` | 白底红描边 | 次优 / 接近最优 |
+| `gray` | 灰米底 | 入门 / 够用 / 免费 |
+| `dark` | 黑底 | 特殊计价 / 专项 |
+| `dashed` | 虚线描边 | 进阶 / 不推荐新手 |
+
+---
+
 ## 快速开始
 
 ```bash
 # 1. 复制模板到工作区
+#    米金系列卡 / 朱砂系列卡 / 米金单张步骤卡
 cp assets/mijin-series.html ./card.html
+cp assets/zhusha-series.html ./card.html
 
-# 2. 只改 <script> 顶部的 CONFIG 和 DATA，CSS 一律不动
+# 2. 只改 <script> 顶部的 CONFIG / COVER / PAGES（或 DATA / STEPS），CSS 一律不动
 #    DATA 里每条：n 编号、t 标题、p 正文（关键词用 <b> 包住）
 
 # 3. 渲染（自动找 Chrome / Edge）
 bash scripts/render.sh card.html cover.png  810 1180 "card=0"   # 封面
 bash scripts/render.sh card.html page-1.png 810 1180 "card=1"   # 第 1 页
 
-# 单张步骤卡
+# 单张步骤卡（米金）
 bash scripts/render.sh steps.html out.png
 ```
 
@@ -64,8 +93,11 @@ bash scripts/render.sh steps.html out.png
 ```
 SKILL.md                 工作流与硬性规则
 references/style-mijin.md  米金风格标准（色板/字号/密度/校验清单）
-assets/mijin-series.html   系列卡模板（封面 + 多页）
-assets/mijin-steps.html    单张步骤卡模板
+references/style-zhusha.md 朱砂风格标准（标签分级/宋体标题/黑色结论条）
+assets/mijin-series.html   米金系列卡模板（封面 + 多页）
+assets/mijin-steps.html    米金单张步骤卡模板
+assets/zhusha-series.html  朱砂系列卡模板（封面定义卡+速览 / 内容页条目）
+assets/showcase/           样张
 scripts/render.sh          无头浏览器渲染脚本
 ```
 

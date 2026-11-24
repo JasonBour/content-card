@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 810px; height: 1180px; overflow: hidden;
+    background: #F3EEE3;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: #1F1C18;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 12px; background: #B93A2B;
+  }
+  #page {
+    display: flex; flex-direction: column;
+    height: 1180px;
+    padding: 34px 46px 26px 58px;
+  }
+  .serif { font-family: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "SimSun", serif; }
+
+  /* ===== 顶栏 ===== */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; border-bottom: 2px solid #1F1C18;
+  }
+  .topbar .kick { font-size: 17px; font-weight: 700; letter-spacing: 4px; color: #1F1C18; }
+  .topbar .pageno { font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #55504A; }
+
+  /* ===== 标签胶囊 ===== */
+  .pill {
+    display: inline-block; font-size: 15px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; letter-spacing: 1px; white-space: nowrap;
+  }
+  .pill.solid  { background: #B93A2B; color: #FFF6EF; }
+  .pill.outline{ background: #FFFFFF; color: #B0402F; border: 1.5px solid #B93A2B; }
+  .pill.gray   { background: #E7E1D4; color: #6B655C; }
+  .pill.dark   { background: #2A2622; color: #F5F0E6; }
+  .pill.dashed { background: transparent; color: #8A8378; border: 1.5px dashed #A9A294; }
+
+  /* ===== 封面 ===== */
+  .lead { margin-top: 34px; font-size: 23px; font-weight: 800; color: #B93A2B; letter-spacing: 1px; }
+  .cover-title {
+    margin-top: 14px;
+    font-size: 60px; font-weight: 900; line-height: 1.28; letter-spacing: 2px;
+  }
+  .cover-title b { color: #B93A2B; font-weight: 900; }
+  .cover-sub { margin-top: 20px; font-size: 20px; line-height: 1.65; color: #6B655C; font-weight: 500; }
+  .cards { margin-top: 28px; display: flex; gap: 14px; }
+  .card {
+    flex: 1; background: #FFFFFF; border: 1px solid #E6E0D2;
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .card .pill { font-size: 14px; padding: 5px 12px; }
+  .card .lines { margin-top: 12px; font-size: 16px; line-height: 1.5; color: #3A352E; font-weight: 600; }
+  .list-label { margin-top: 30px; font-size: 19px; font-weight: 800; letter-spacing: 3px; }
+  .rows { margin-top: 4px; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 2px; border-bottom: 1px solid #DCD6C8;
+  }
+  .rows .row:last-child { border-bottom: none; }
+  .row .no { font-size: 20px; font-weight: 800; color: #B93A2B; width: 36px; flex-shrink: 0; }
+  .row .nm { font-size: 22px; font-weight: 800; flex: 1; }
+  .row .pill { margin-left: auto; }
+
+  /* ===== 内容页 ===== */
+  .part { margin-top: 22px; font-size: 20px; font-weight: 800; color: #B93A2B; letter-spacing: 2px; }
+  .pg-title { margin-top: 8px; font-size: 50px; font-weight: 900; line-height: 1.28; letter-spacing: 2px; }
+  .pg-title b { color: #B93A2B; font-weight: 900; }
+  .items {
+    margin-top: 4px; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+  }
+  .item { padding: 10px 0; }
+  .item + .item { border-top: 1px solid #DCD6C8; }
+  .item-head { display: flex; align-items: center; gap: 16px; }
+  .item-head .no { font-size: 38px; font-weight: 800; color: #B93A2B; flex-shrink: 0; }
+  .item-head .t { font-size: 29px; font-weight: 800; flex: 1; }
+  .bullets { list-style: none; margin-top: 8px; }
+  .bullets li {
+    position: relative; padding-left: 20px; margin-top: 5px;
+    font-size: 18px; line-height: 1.5; color: #3A352E; font-weight: 500;
+  }
+  .bullets li::before {
+    content: ""; position: absolute; left: 4px; top: 11px;
+    width: 7px; height: 7px; border-radius: 50%; background: #1F1C18;
+  }
+  .bullets b { color: #B0402F; font-weight: 800; }
+  .fit {
+    display: inline-block; margin-top: 10px;
+    background: #F6E3DC; color: #B0402F;
+    font-size: 18px; font-weight: 700; padding: 6px 14px; border-radius: 8px;
+  }
+  .takeaway {
+    margin-top: 14px; background: #1E1B17; border-radius: 12px;
+    padding: 16px 24px; font-size: 20px; line-height: 1.5;
+    color: #F5F0E6; font-weight: 600;
+  }
+  .takeaway .lab { color: #D9A45B; font-weight: 800; margin-right: 10px; }
+  .takeaway b { color: #E5764F; font-weight: 800; }
+
+  /* ===== 作者栏 ===== */
+  .author {
+    margin-top: 14px; border-top: 1px solid #DCD6C8; padding-top: 12px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    background: #2A2622; color: #F5F0E6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800;
+  }
+  .author .who { flex: 1; }
+  .author .nm { font-size: 20px; font-weight: 800; }
+  .author .meta { margin-top: 3px; font-size: 14px; color: #6B655C; letter-spacing: 1px; }
+  .author .next { font-size: 17px; color: #55504A; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="page"></div>
+<script>
+/* ================= 只改这里 ================= */
+const CONFIG = {
+  brand: "大熊Jason",            // 品牌名（头像取首字，作者栏名字）
+  column: "AI 信息差",            // 左上角栏目名
+  section: "DEMO 篇",             // 左上角专题名
+  authorMeta: "赚钱 · AI 工具 · 实操干货"   // 作者栏小字
+};
+
+/* 封面：lead 钩子行、title（<b>红字）、sub 两行、cards 固定 3 张定义卡、rows 速览列表 */
+const COVER = {
+  lead: "AI 工具挑花眼？先分三档",
+  title: '用 AI 干活<br>先认准这 <b>5 条路</b>',
+  sub: ["上手门槛、花钱多少、适合谁，一次整理清楚", "建议先收藏，用的时候对着挑"],
+  cards: [
+    { tag: "零门槛", type: "solid",  lines: "打开就能用<br>不用任何配置" },
+    { tag: "要折腾", type: "outline", lines: "能跑通流程<br>但得自己动手搭" },
+    { tag: "有门槛", type: "gray",   lines: "能用，不过<br>得懂点技术" }
+  ],
+  listLabel: "渠道速览",
+  rows: [
+    { n: "01", t: "豆包 / Kimi",    type: "gray",   tag: "零门槛 · 免费" },
+    { n: "02", t: "ChatGPT Plus",  type: "solid",  tag: "主力 · 稳" },
+    { n: "03", t: "Claude",        type: "outline", tag: "写长文 · 强" },
+    { n: "04", t: "Cursor",        type: "dark",   tag: "写代码 · 按量" },
+    { n: "05", t: "本地部署",       type: "dashed", tag: "进阶 · 折腾党" }
+  ],
+  next: "往后翻"
+};
+
+/* 内容页：每页 2–3 条。条目 = n 编号 / t 名称 / tag 标签 / bullets 圆点列表 / fit 适合行 */
+const PAGES = [
+  {
+    part: "PART 1 · 零成本党",
+    title: '免费额度就够用<br>先抓住这 <b>3</b> 个',
+    items: [
+      {
+        n: "01", t: "豆包 / Kimi", type: "gray", tag: "零门槛",
+        bullets: ["中文场景顺，<b>日常问答直接用</b>", "免费额度大，写作、翻译、总结都够", "短板：长文档和复杂推理偏弱"],
+        fit: "适合：刚上手，先用它建立每天打开的习惯"
+      },
+      {
+        n: "02", t: "ChatGPT 免费版", type: "gray", tag: "够用",
+        bullets: ["通用能力最均衡，<b>英文资料直接丢</b>", "免费档有次数限制，重活错峰用", "短板：最强模型要付费才有"],
+        fit: "适合：要处理英文、要写较长内容的人"
+      },
+      {
+        n: "03", t: "Gemini 免费版", type: "gray", tag: "白嫖",
+        bullets: ["和搜索结合好，<b>查资料顺手</b>", "免费档给的数据分析次数不少", "短板：中文写作语感一般"],
+        fit: "适合：经常查资料、做调研的人"
+      }
+    ],
+    takeaway: { lab: "新人", text: "别纠结选哪个，<b>每天用起来</b>比选型重要十倍" },
+    next: "下一页：付费档"
+  },
+  {
+    part: "PART 2 · 付费档",
+    title: '真要花钱<br>就花在 <b>2</b> 个刀刃上',
+    items: [
+      {
+        n: "01", t: "ChatGPT Plus", type: "solid", tag: "主力",
+        bullets: ["日常主力，<b>响应快、上限高</b>", "每月 20 刀，摊到每天不到一杯咖啡", "判断标准：产出能直接换钱再开"],
+        fit: "适合：每天用超 1 小时、靠它产出的人"
+      },
+      {
+        n: "02", t: "Cursor", type: "dark", tag: "按量计费",
+        bullets: ["写代码的人的<b>效率杠杆</b>", "按量计费，轻度使用比包月省", "短板：非编程场景用不上"],
+        fit: "适合：开发者，或要让 AI 改代码的"
+      }
+    ],
+    takeaway: { lab: "判断", text: "付费前先看：<b>它帮你省的时间</b>值不值这个价" },
+    next: "转发收藏"
+  }
+];
+/* ================= 以下不要动 ================= */
+const params = new URLSearchParams(location.search);
+const card = parseInt(params.get("card") || "0", 10);
+const total = PAGES.length + 1;
+const page = document.getElementById("page");
+
+const topbar = (no) => `<div class="topbar"><div class="kick">${CONFIG.column} · ${CONFIG.section}</div><div class="pageno">${String(no).padStart(2, "0")} / ${String(total).padStart(2, "0")}</div></div>`;
+const pill = (type, text) => `<span class="pill ${type}">${text}</span>`;
+const authorRow = (next) => `<div class="author"><div class="avatar serif">${CONFIG.brand.charAt(0)}</div><div class="who"><div class="nm">${CONFIG.brand}</div><div class="meta">${CONFIG.authorMeta}</div></div><div class="next">${next} →</div></div>`;
+
+if (card === 0) {
+  const c = COVER;
+  page.innerHTML = `
+    ${topbar(1)}
+    <div class="lead">${c.lead}</div>
+    <div class="cover-title serif">${c.title}</div>
+    <div class="cover-sub">${c.sub.map(s => `<div>${s}</div>`).join("")}</div>
+    <div class="cards">${c.cards.map(k => `<div class="card">${pill(k.type, k.tag)}<div class="lines">${k.lines}</div></div>`).join("")}</div>
+    <div class="list-label">${c.listLabel}</div>
+    <div class="rows">${c.rows.map(r => `<div class="row"><div class="no serif">${r.n}</div><div class="nm">${r.t}</div>${pill(r.type, r.tag)}</div>`).join("")}</div>
+    ${authorRow(c.next)}
+  `;
+} else {
+  const d = PAGES[card - 1];
+  page.innerHTML = `
+    ${topbar(card + 1)}
+    <div class="part">${d.part}</div>
+    <div class="pg-title serif">${d.title}</div>
+    <div class="items">${d.items.map(it => `
+      <div class="item">
+        <div class="item-head"><div class="no serif">${it.n}</div><div class="t">${it.t}</div>${pill(it.type, it.tag)}</div>
+        <ul class="bullets">${it.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        <div class="fit">${it.fit}</div>
+      </div>`).join("")}
+    </div>
+    <div class="takeaway"><span class="lab">${d.takeaway.lab}</span>${d.takeaway.text}</div>
+    ${authorRow(d.next)}
+  `;
+}
+</script>
+</body>
+</html>
